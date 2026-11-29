@@ -67,6 +67,22 @@
   .btn-primary:hover{transform:translateY(-1px);box-shadow:0 15px 32px rgba(0,0,0,.35)}
   .btn-primary:active{transform:translateY(0)}
   .btn-primary svg{width:15px;height:15px;fill:#15171c}
+  .btn-primary .chev{width:12px;height:12px;fill:none;stroke:#15171c;stroke-width:2.2;
+                     stroke-linecap:round;stroke-linejoin:round;margin-left:4px}
+  .drop{position:relative;display:inline-block}
+  .dl-pop{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%) translateY(-6px);
+          opacity:0;visibility:hidden;transition:.18s ease;z-index:80;width:318px;text-align:left}
+  .drop.open .dl-pop{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+  .dl-menu{background:#15171c;border:1px solid #2c3039;border-radius:14px;padding:8px;box-shadow:var(--shadow)}
+  .dl-menu .cap{font-size:10.5px;color:#767b86;padding:5px 9px 8px;letter-spacing:.3px}
+  .dl-menu a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;
+             font-size:13px;color:#e6e8ed;transition:background .15s,border-color .15s;border:1px solid transparent}
+  .dl-menu a:hover{background:#1b1e25;border-color:#313746}
+  .dl-menu a .mi{display:flex;width:21px;flex:none}
+  .dl-menu a .mi svg{width:17px;height:17px;fill:#c9cedb}
+  .dl-menu a .ms{margin-left:auto;font-size:10.5px;color:#a9bcff;background:rgba(106,140,255,.14);
+                 padding:2px 7px;border-radius:20px;flex:none}
+  .dl-menu a .ms.soon{color:#8b909a;background:#22252c}
 
   /* 下载版本区 */
   #top,#preview,#download,.dl-card{scroll-margin-top:88px}
@@ -88,50 +104,72 @@
   .dl-card p{margin-top:5px;font-size:12px;color:var(--muted);line-height:1.6}
   .dl-card .tag{margin-left:8px;font-size:10px;font-weight:500;color:#a9bcff;
                 background:rgba(106,140,255,.14);border-radius:20px;padding:2px 7px;vertical-align:2px}
+  .dl-card .tag.soon{color:#8b909a;background:#22252c}
+  .dl-card .sub-link{display:inline-block;margin-top:8px;font-size:11.5px;color:#9db0ff;border-bottom:1px solid rgba(157,176,255,.35)}
+  .dl-card .sub-link:hover{color:#fff}
+  .dl-card.soon .ic{background:rgba(255,255,255,.04);border-color:#2b2e36}
+  .dl-card.soon .ic svg{fill:#7b818c}
   .btn-primary.small{height:38px;padding:0 16px;font-size:13px;text-decoration:none;flex:none}
+  .btn-disabled{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;
+                border-radius:999px;border:1px solid #2b2e36;background:#191b21;color:#8b909a;
+                font-size:13px;flex:none}
 
-  /* 产品窗口模拟 */
+  /* 产品窗口模拟：与桌面端真实布局一致 */
   .shot-wrap{position:relative;z-index:2;max-width:1000px;margin:62px auto 0;padding-bottom:96px}
-  .shot{border:1px solid #2a2d36;border-radius:14px;overflow:hidden;background:#0e1014;box-shadow:var(--shadow);text-align:left}
+  .shot{border:1px solid #2a2d36;border-radius:14px;overflow:hidden;background:#f7f8fa;box-shadow:var(--shadow);text-align:left}
   .shot-bar{height:36px;display:flex;align-items:center;gap:7px;padding:0 13px;
-            background:#17191f;border-bottom:1px solid #242730}
-  .shot-bar i{width:10px;height:10px;border-radius:50%;background:#3a3d46;display:block}
+            background:#eceef2;border-bottom:1px solid #dfe2e8}
+  .shot-bar i{width:10px;height:10px;border-radius:50%;background:#c8ccd4;display:block}
   .shot-bar i:nth-child(1){background:#ff5f57}
   .shot-bar i:nth-child(2){background:#febc2e}
   .shot-bar i:nth-child(3){background:#28c840}
-  .shot-bar span{margin-left:10px;font-size:11px;color:#7f8591}
-  .shot-bar em{margin-left:auto;font-style:normal;font-size:10.5px;color:#767b86}
-  .app{display:flex;min-height:418px}
-  .side{width:190px;flex:none;background:#121318;border-right:1px solid #22242b;padding:13px 10px}
-  .slogo{display:flex;align-items:center;gap:8px;color:#f1f2f6;font-weight:600;font-size:12.5px;padding:3px 7px 15px}
+  .shot-bar span{margin-left:10px;font-size:11px;color:#6b7280}
+  .shot-bar em{margin-left:auto;font-style:normal;font-size:10.5px;color:#9aa0aa}
+  .app{display:flex;min-height:470px;color:#1f2430;background:#f7f8fa}
+  .side{width:186px;flex:none;background:#fff;border-right:1px solid #e8eaef;padding:14px 10px;display:flex;flex-direction:column}
+  .slogo{display:flex;align-items:center;gap:8px;color:#1f2430;font-weight:600;font-size:12.5px;padding:3px 7px 15px}
   .slogo .mark{width:19px;height:19px;flex:none;display:block}
-  .side .grp{font-size:10px;color:#666b76;padding:10px 9px 5px}
-  .side a{display:flex;align-items:center;gap:8px;font-size:11.5px;padding:7px 9px;border-radius:7px;
-          margin-bottom:2px;color:#9a9faa}
-  .side a.on{background:rgba(106,140,255,.16);color:#b5c5ff}
-  .side a span{width:12px;height:12px;border-radius:4px;background:#2b2e37;flex:none}
-  .app-main{flex:1;min-width:0;padding:20px 24px;background:#0e1014}
-  .crumb{font-size:10.5px;color:#6f7480;margin-bottom:14px}
-  .tabs{display:flex;gap:20px;border-bottom:1px solid #24262d;margin-bottom:15px}
-  .tabs b{font-size:11.5px;padding-bottom:9px;color:#7d828d;font-weight:500}
-  .tabs b.on{color:#b5c5ff;border-bottom:2px solid var(--accent)}
-  .rows{display:flex;flex-direction:column;gap:8px}
-  .row{display:flex;gap:11px;align-items:center;background:#14161b;border:1px solid #23262d;
-       border-radius:10px;padding:9px}
-  .cov{width:46px;height:62px;border-radius:6px;flex:none;background:linear-gradient(150deg,#ffb69d,#a84a43)}
-  .row:nth-child(2) .cov{background:linear-gradient(150deg,#a9c3ff,#4f6bba)}
-  .row:nth-child(3) .cov{background:linear-gradient(150deg,#a5e3c7,#3e8f75)}
-  .row .info{flex:1;min-width:0}
-  .row .t{font-size:11.5px;font-weight:600;color:#e5e7ec;margin-bottom:3px}
-  .row .d{font-size:10px;color:#7d828d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .row .tags{margin-top:5px;display:flex;gap:5px}
-  .row .tags i{font-style:normal;font-size:9px;color:#9a9faa;background:#20232a;padding:2px 6px;border-radius:4px}
-  .go{font-size:10px;color:#fff;background:#5f7de4;padding:6px 10px;border-radius:6px;flex:none}
-  .askbar{margin-top:15px;background:#14161b;border:1px solid #262932;border-radius:9px;
-          padding:10px 13px;display:flex;align-items:center;gap:10px;font-size:10.5px;color:#6f7480}
-  .send{width:23px;height:23px;border-radius:50%;background:var(--accent);display:grid;place-items:center;
-        color:#fff;font-size:12px;flex:none}
-  .askbar .send{margin-left:auto}
+  .nav-li{display:flex;align-items:center;gap:9px;font-size:11.5px;padding:8px 10px;border-radius:7px;
+          color:#6b7280;margin-bottom:2px}
+  .nav-li svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;flex:none}
+  .nav-li.on{background:#e7f7f2;color:#0f9d76;font-weight:600}
+  .side-foot{margin-top:auto;padding:10px 10px 2px;color:#9aa0aa;font-size:13px}
+  .app-main{flex:1;min-width:0;background:#f7f8fa}
+  .topbar{height:46px;background:#fff;border-bottom:1px solid #e8eaef;display:flex;align-items:center;
+          gap:12px;padding:0 16px}
+  .tb-title{font-size:12px;font-weight:600;color:#1f2430}
+  .tb-tip{font-size:9.5px;color:#9aa0aa}
+  .tb-search{margin-left:auto;display:flex;align-items:center;gap:7px}
+  .tb-field{display:flex;align-items:center;gap:6px;height:28px;border:1px solid #e3e6ec;border-radius:999px;
+            padding:0 10px;background:#fff;color:#a1a1aa;font-size:10px}
+  .tb-field svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
+  .tb-go{height:28px;padding:0 13px;border-radius:999px;background:#ff5c39;color:#fff;font-size:10px;
+         display:grid;place-items:center;flex:none}
+  .mock-body{padding:22px 26px 26px}
+  .mock-search{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:8px;background:#fff;
+               border:1px solid #e6e8ee;border-radius:999px;height:38px;padding:0 8px 0 14px;
+               box-shadow:0 4px 14px rgba(20,25,40,.04)}
+  .mock-search .txt{flex:1;font-size:11px;color:#a1a1aa;display:flex;align-items:center;gap:7px}
+  .mock-search .txt svg{width:13px;height:13px;stroke:#a1a1aa;fill:none;stroke-width:2}
+  .mock-hot{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .mock-hot i{font-style:normal;font-size:9.5px;color:#6b7280;background:#fff;border:1px solid #e8eaef;
+              border-radius:999px;padding:4px 9px}
+  .charts-title{font-size:12.5px;font-weight:600;margin:22px 0 10px}
+  .charts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .chart-card{background:#fff;border:1px solid #e8eaef;border-radius:10px;padding:12px}
+  .chart-head{display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;margin-bottom:8px}
+  .chart-head a{font-size:9px;color:#9aa0aa;font-weight:400}
+  .chart-item{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid #f1f2f5}
+  .chart-item:last-child{border-bottom:none}
+  .rank-no{width:11px;font-size:9.5px;color:#9aa0aa;font-weight:600;flex:none}
+  .rank-no.top{color:#ff5c39}
+  .mini-cov{width:20px;height:20px;border-radius:4px;flex:none;background:linear-gradient(150deg,#ffb69d,#a84a43)}
+  .chart-item:nth-child(2) .mini-cov{background:linear-gradient(150deg,#a9c3ff,#4f6bba)}
+  .chart-item:nth-child(3) .mini-cov{background:linear-gradient(150deg,#a5e3c7,#3e8f75)}
+  .chart-item:nth-child(4) .mini-cov{background:linear-gradient(150deg,#f3c9a0,#b17b45)}
+  .chart-item:nth-child(5) .mini-cov{background:linear-gradient(150deg,#c6b6f5,#6b5bb5)}
+  .chart-title{flex:1;min-width:0;font-size:9.5px;color:#374151;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .heat{font-size:8.5px;color:#a1a1aa;flex:none}
 
   .sec-head{text-align:center;margin-bottom:42px}
   .sec-head h2{font-size:clamp(24px,3.4vw,33px);font-weight:600;letter-spacing:-1px;color:#f1f2f6}
@@ -149,7 +187,10 @@
     .hero h1{letter-spacing:-1.2px}
     .shot-wrap{margin-top:46px;padding-bottom:74px}
     .side{display:none}
-    .app-main{padding:16px}
+    .mock-body{padding:18px}
+    .charts{grid-template-columns:1fr}
+    .dl-pop{left:auto;right:0;transform:translateY(-6px)}
+    .drop.open .dl-pop{transform:translateY(0)}
     .download{padding-top:20px;padding-bottom:70px}
     .dl-jump{margin-bottom:18px}
     .dl-card{flex-direction:column;align-items:flex-start;gap:14px;padding:20px}
@@ -206,10 +247,29 @@
       <p class="sub">短剧、小说、漫画的搜索、榜单、详情与离线下载，全部集中在一个本地桌面工作区。<br>无需登录，下载任务保存在本机，开箱即用。</p>
 
       <div class="cta">
-        <a class="btn-primary" href="#download">
-          下载 DataButler
-          <svg viewBox="0 0 24 24"><path d="M12 3v11.2l4.3-4.3 1.4 1.4L12 18l-5.7-5.7 1.4-1.4 4.3 4.3V3zM5 20h14v2H5z"/></svg>
-        </a>
+        <div class="drop" id="drop">
+          <button class="btn-primary" type="button" onclick="toggleDrop(event)">
+            下载 DataButler
+            <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="dl-pop">
+            <div class="dl-menu">
+              <div class="cap">选择你的设备</div>
+              <a href="#dl-dmg" onclick="closeDrop()">
+                <span class="mi"><svg viewBox="0 0 24 24"><path d="M16.36 12.72c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.71-3.19-1.74-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.61 2.26 2.76 2.22 1.11-.05 1.53-.72 2.87-.72 1.34 0 1.72.72 2.9.7 1.2-.02 1.96-1.09 2.69-2.16.85-1.24 1.2-2.44 1.22-2.5-.03-.01-2.34-.9-2.37-3.51zM14.18 6.4c.6-.73.99-1.73.88-2.72-.85.03-1.88.57-2.49 1.28-.55.63-1.03 1.65-.9 2.62.95.07 1.92-.48 2.51-1.18z"/></svg></span>
+                Mac · Apple 芯片<span class="ms">可下载</span>
+              </a>
+              <a href="#dl-intel" onclick="closeDrop()">
+                <span class="mi"><svg viewBox="0 0 24 24"><path d="M16.36 12.72c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.71-3.19-1.74-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.61 2.26 2.76 2.22 1.11-.05 1.53-.72 2.87-.72 1.34 0 1.72.72 2.9.7 1.2-.02 1.96-1.09 2.69-2.16.85-1.24 1.2-2.44 1.22-2.5-.03-.01-2.34-.9-2.37-3.51zM14.18 6.4c.6-.73.99-1.73.88-2.72-.85.03-1.88.57-2.49 1.28-.55.63-1.03 1.65-.9 2.62.95.07 1.92-.48 2.51-1.18z"/></svg></span>
+                Mac · Intel 芯片<span class="ms soon">开发中</span>
+              </a>
+              <a href="#dl-windows" onclick="closeDrop()">
+                <span class="mi"><svg viewBox="0 0 24 24"><path d="M0 3.45 9.75 2.1v9.45H0zm10.95-1.35L24 0v11.4H10.95zM0 12.6h9.75v9.45L0 20.7zm10.95 0H24V24l-13.05-1.8z"/></svg></span>
+                Windows<span class="ms soon">开发中</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="shot-wrap" id="preview">
@@ -218,23 +278,56 @@
           <div class="app">
             <aside class="side">
               <div class="slogo"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#db-brand-mark"/></svg>DataButler</div>
-              <div class="grp">内容</div>
-              <a class="on"><span></span>短剧</a>
-              <a><span></span>小说</a>
-              <a><span></span>漫画</a>
-              <div class="grp">管理</div>
-              <a><span></span>下载任务</a>
-              <a><span></span>设置</a>
+              <div class="nav-li on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>首页</div>
+              <div class="nav-li"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>短剧</div>
+              <div class="nav-li"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>小说</div>
+              <div class="nav-li"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>漫画</div>
+              <div class="nav-li"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 19h16"/></svg>下载任务</div>
+              <div class="side-foot">⚙</div>
             </aside>
             <div class="app-main">
-              <div class="crumb">首页 / 全部 / 推荐榜</div>
-              <div class="tabs"><b class="on">推荐榜</b><b>热播榜</b><b>臻果榜</b><b>预约榜</b></div>
-              <div class="rows">
-                <div class="row"><div class="cov"></div><div class="info"><div class="t">归国千金不好惹</div><div class="d">都市 · 逆袭 · 更新至 215 集 · 993万推荐</div><div class="tags"><i>推荐榜</i><i>都市</i><i>连载中</i></div></div><span class="go">播放</span></div>
-                <div class="row"><div class="cov"></div><div class="info"><div class="t">十八岁太奶奶</div><div class="d">亲情 · 喜剧 · 全 210 集 · 821万推荐</div><div class="tags"><i>热播榜</i><i>亲情</i></div></div><span class="go">播放</span></div>
-                <div class="row"><div class="cov"></div><div class="info"><div class="t">得了一种只能说真话的病</div><div class="d">悬疑 · 高分 · 全 78 集 · 640万推荐</div><div class="tags"><i>必看榜</i><i>悬疑</i></div></div><span class="go">播放</span></div>
+              <div class="topbar">
+                <span class="tb-title">首页</span>
+                <span class="tb-tip">免费短剧随心看 · 支持批量下载</span>
+                <div class="tb-search">
+                  <div class="tb-field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>搜索短剧、小说、漫画</div>
+                  <span class="tb-go">搜索</span>
+                </div>
               </div>
-              <div class="askbar">搜索短剧、小说、漫画<span class="send">↑</span></div>
+              <div class="mock-body">
+                <div class="mock-search">
+                  <span class="txt"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>搜索短剧、小说、漫画</span>
+                  <span class="tb-go">搜索</span>
+                </div>
+                <div class="mock-hot"><i>逆袭</i><i>霸总</i><i>穿越</i><i>甜宠</i><i>重生</i><i>悬疑</i><i>古装</i><i>系统</i></div>
+                <div class="charts-title">榜单速览</div>
+                <div class="charts">
+                  <div class="chart-card">
+                    <div class="chart-head"><b>短剧</b><a>更多</a></div>
+                    <div class="chart-item"><span class="rank-no top">1</span><span class="mini-cov"></span><span class="chart-title">归国千金不好惹</span><span class="heat">993万</span></div>
+                    <div class="chart-item"><span class="rank-no top">2</span><span class="mini-cov"></span><span class="chart-title">十八岁太奶奶</span><span class="heat">821万</span></div>
+                    <div class="chart-item"><span class="rank-no top">3</span><span class="mini-cov"></span><span class="chart-title">得了一种只能说真话的病</span><span class="heat">640万</span></div>
+                    <div class="chart-item"><span class="rank-no">4</span><span class="mini-cov"></span><span class="chart-title">重生之都市修仙</span><span class="heat">512万</span></div>
+                    <div class="chart-item"><span class="rank-no">5</span><span class="mini-cov"></span><span class="chart-title">闪婚老公是首富</span><span class="heat">486万</span></div>
+                  </div>
+                  <div class="chart-card">
+                    <div class="chart-head"><b>小说</b><a>更多</a></div>
+                    <div class="chart-item"><span class="rank-no top">1</span><span class="mini-cov"></span><span class="chart-title">重生八零：逆转先机</span><span class="heat">2.9亿</span></div>
+                    <div class="chart-item"><span class="rank-no top">2</span><span class="mini-cov"></span><span class="chart-title">超一分手错位</span><span class="heat">2.87亿</span></div>
+                    <div class="chart-item"><span class="rank-no top">3</span><span class="mini-cov"></span><span class="chart-title">岁岁常欢</span><span class="heat">2.86亿</span></div>
+                    <div class="chart-item"><span class="rank-no">4</span><span class="mini-cov"></span><span class="chart-title">京圈九爷的重生小玫瑰</span><span class="heat">2.79亿</span></div>
+                    <div class="chart-item"><span class="rank-no">5</span><span class="mini-cov"></span><span class="chart-title">军婚六年不见</span><span class="heat">2.78亿</span></div>
+                  </div>
+                  <div class="chart-card">
+                    <div class="chart-head"><b>漫画</b><a>更多</a></div>
+                    <div class="chart-item"><span class="rank-no top">1</span><span class="mini-cov"></span><span class="chart-title">危险之恋</span><span class="heat">92话</span></div>
+                    <div class="chart-item"><span class="rank-no top">2</span><span class="mini-cov"></span><span class="chart-title">双面小甜椒</span><span class="heat">98话</span></div>
+                    <div class="chart-item"><span class="rank-no top">3</span><span class="mini-cov"></span><span class="chart-title">星丘双子</span><span class="heat">62话</span></div>
+                    <div class="chart-item"><span class="rank-no">4</span><span class="mini-cov"></span><span class="chart-title">从前有座镇妖关</span><span class="heat">157话</span></div>
+                    <div class="chart-item"><span class="rank-no">5</span><span class="mini-cov"></span><span class="chart-title">武逆</span><span class="heat">213话</span></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -248,25 +341,35 @@
       <p>目前提供 macOS Apple 芯片版本，选择需要的安装包后下载即可。</p>
     </div>
     <div class="dl-jump">
-      <a href="#dl-dmg">完整安装包 ↓</a>
-      <a href="#dl-core">核心更新包 ↓</a>
+      <a href="#dl-dmg">Mac · Apple ↓</a>
+      <a href="#dl-intel">Mac · Intel ↓</a>
+      <a href="#dl-windows">Windows ↓</a>
     </div>
     <div class="dl-grid">
       <div class="dl-card" id="dl-dmg">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M16.36 12.72c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.71-3.19-1.74-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.61 2.26 2.76 2.22 1.11-.05 1.53-.72 2.87-.72 1.34 0 1.72.72 2.9.7 1.2-.02 1.96-1.09 2.69-2.16.85-1.24 1.2-2.44 1.22-2.5-.03-.01-2.34-.9-2.37-3.51zM14.18 6.4c.6-.73.99-1.73.88-2.72-.85.03-1.88.57-2.49 1.28-.55.63-1.03 1.65-.9 2.62.95.07 1.92-.48 2.51-1.18z"/></svg></span>
         <div class="info">
-          <h3>macOS · Apple 芯片<span class="tag">完整安装包</span></h3>
+          <h3>Mac · Apple 芯片<span class="tag">可下载</span></h3>
           <p>v2.0.0 · DMG 安装包 · 约 1.1 GB<br>适用于 M 系列芯片，下载后双击安装即可使用。</p>
+          <a class="sub-link" target="_blank" rel="noopener" href="https://github.com/kryszna/data-butler/releases/download/v2.0.0/core-2.0.0-arm64.zip">已安装用户：下载核心更新包（5.8 MB）</a>
         </div>
         <a class="btn-primary small" target="_blank" rel="noopener" href="https://github.com/kryszna/data-butler/releases/download/v2.0.0/data-butler-2.0.0-arm64.dmg">下载 DMG</a>
       </div>
-      <div class="dl-card" id="dl-core">
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 2.5 7v10L12 22l9.5-5V7L12 2zm0 2.3 7 3.7-7 3.7-7-3.7 7-3.7zM5 9.4l6 3.2v6L5 15.4V9.4zm8 9.2v-6l6-3.2v6l-6 3.2z"/></svg></span>
+      <div class="dl-card soon" id="dl-intel">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M16.36 12.72c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.71-3.19-1.74-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.61 2.26 2.76 2.22 1.11-.05 1.53-.72 2.87-.72 1.34 0 1.72.72 2.9.7 1.2-.02 1.96-1.09 2.69-2.16.85-1.24 1.2-2.44 1.22-2.5-.03-.01-2.34-.9-2.37-3.51zM14.18 6.4c.6-.73.99-1.73.88-2.72-.85.03-1.88.57-2.49 1.28-.55.63-1.03 1.65-.9 2.62.95.07 1.92-.48 2.51-1.18z"/></svg></span>
         <div class="info">
-          <h3>macOS · Apple 芯片<span class="tag">核心更新包</span></h3>
-          <p>v2.0.0 · ZIP 压缩包 · 约 5.8 MB<br>已安装用户可在应用内更新，不需重复下载完整安装包。</p>
+          <h3>Mac · Intel 芯片<span class="tag soon">开发中</span></h3>
+          <p>Intel 版正在适配中，暂时没有安装包。<br>如需立即使用，可先在 Apple 芯片设备上体验当前版本。</p>
         </div>
-        <a class="btn-primary small" target="_blank" rel="noopener" href="https://github.com/kryszna/data-butler/releases/download/v2.0.0/core-2.0.0-arm64.zip">下载 ZIP</a>
+        <span class="btn-disabled">开发中</span>
+      </div>
+      <div class="dl-card soon" id="dl-windows">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M0 3.45 9.75 2.1v9.45H0zm10.95-1.35L24 0v11.4H10.95zM0 12.6h9.75v9.45L0 20.7zm10.95 0H24V24l-13.05-1.8z"/></svg></span>
+        <div class="info">
+          <h3>Windows<span class="tag soon">开发中</span></h3>
+          <p>Windows 版本正在开发中，暂时没有安装包。<br>可先用 Mac 版本体验完整功能，后续开放下载。</p>
+        </div>
+        <span class="btn-disabled">开发中</span>
       </div>
     </div>
   </section>
@@ -279,5 +382,21 @@
     <span><a href="#top">回到顶部</a></span>
   </div>
 </footer>
+
+<script>
+function toggleDrop(e){
+  e.stopPropagation();
+  var d = document.getElementById('drop');
+  if (d) d.classList.toggle('open');
+}
+function closeDrop(){
+  var d = document.getElementById('drop');
+  if (d) d.classList.remove('open');
+}
+document.addEventListener('click', function(){
+  var d = document.getElementById('drop');
+  if (d) d.classList.remove('open');
+});
+</script>
 </body>
 </html>
