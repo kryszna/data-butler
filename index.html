@@ -118,17 +118,18 @@
   .shot-wrap{position:relative;z-index:2;max-width:1000px;margin:62px auto 0;padding-bottom:96px}
   .shot{border:1px solid #2a2d36;border-radius:14px;overflow:hidden;background:#f7f8fa;box-shadow:var(--shadow);text-align:left}
   .shot-bar{height:36px;display:flex;align-items:center;gap:7px;padding:0 13px;
-            background:#eceef2;border-bottom:1px solid #dfe2e8}
+            background:#e6e9f0;border-bottom:1px solid #d8dce6}
   .shot-bar i{width:10px;height:10px;border-radius:50%;background:#c8ccd4;display:block}
   .shot-bar i:nth-child(1){background:#ff5f57}
   .shot-bar i:nth-child(2){background:#febc2e}
   .shot-bar i:nth-child(3){background:#28c840}
-  .shot-bar span{margin-left:10px;font-size:11px;color:#6b7280}
-  .shot-bar em{margin-left:auto;font-style:normal;font-size:10.5px;color:#9aa0aa}
-  .app{display:flex;min-height:470px;color:#1f2430;background:#f7f8fa}
-  .side{width:186px;flex:none;background:#fff;border-right:1px solid #e8eaef;padding:14px 10px;display:flex;flex-direction:column}
+  .shot-bar .win-icon{margin-left:auto;width:13px;height:13px;stroke:#9aa0aa;fill:none;stroke-width:1.6}
+  .app{display:flex;min-height:470px;color:#1f2430;background:#fbfbfd}
+  .side{width:186px;flex:none;background:#eef0f5;border-right:1px solid #e2e5ec;padding:14px 10px;display:flex;flex-direction:column}
   .slogo{display:flex;align-items:center;gap:8px;color:#1f2430;font-weight:600;font-size:12.5px;padding:3px 7px 15px}
   .slogo .mark{width:19px;height:19px;flex:none;display:block}
+  .slogo .badge{font-size:8px;font-weight:700;letter-spacing:.3px;color:#fff;background:#15171c;
+                border-radius:3px;padding:2px 4px;line-height:1}
   .nav-li{display:flex;align-items:center;gap:9px;font-size:11.5px;padding:8px 10px;border-radius:7px;
           color:#6b7280;margin-bottom:2px}
   .nav-li svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;flex:none}
@@ -274,10 +275,10 @@
 
       <div class="shot-wrap" id="preview">
         <div class="shot">
-          <div class="shot-bar"><i></i><i></i><i></i><span>DataButler</span><em>本地工作区</em></div>
+          <div class="shot-bar"><i></i><i></i><i></i><svg class="win-icon" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><rect x="9" y="8" width="10" height="12" rx="1"/></svg></div>
           <div class="app">
             <aside class="side">
-              <div class="slogo"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#db-brand-mark"/></svg>DataButler</div>
+              <div class="slogo"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#db-brand-mark"/></svg>DataButler<span class="badge">LOCAL</span></div>
               <div class="nav-li on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>首页</div>
               <div class="nav-li"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>短剧</div>
               <div class="nav-li"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>小说</div>
