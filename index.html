@@ -42,7 +42,6 @@
   .nav-right{margin-left:auto;display:flex;align-items:center;gap:18px}
   .nav-right a{font-size:12.5px;color:#aeb2bb;transition:color .15s}
   .nav-right a:hover{color:#fff}
-  .pill-ghost{border:1px solid #2b2e36;border-radius:999px;padding:5px 11px;font-size:12px;color:#b7bcc6}
 
   /* ===== Hero ===== */
   .hero{position:relative;text-align:center;padding:92px 0 0;overflow:hidden;
@@ -69,34 +68,19 @@
   .btn-primary:active{transform:translateY(0)}
   .btn-primary svg{width:15px;height:15px;fill:#15171c}
 
-  /* 下载浮层 */
-  .drop{position:relative;display:inline-block}
-  .dl-pop{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%) translateY(-6px);
-          opacity:0;visibility:hidden;transition:.18s ease;z-index:80;text-align:left}
-  .drop.open .dl-pop{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
-  .dl-wrap{display:flex;align-items:flex-start;gap:10px}
-  .dl-main{width:330px;background:var(--panel-3);border:1px solid var(--line-2);border-radius:14px;
-           padding:8px;box-shadow:var(--shadow)}
-  .dl-cap{font-size:11px;color:#767b86;padding:6px 8px 8px;letter-spacing:.3px}
-  .dl-row{display:flex;align-items:center;gap:10px;width:100%;background:var(--panel-2);
-          border:1px solid #262932;border-radius:10px;padding:13px 14px;margin-bottom:7px;
-          cursor:pointer;text-align:left;color:#e6e8ed;font-size:13.5px;transition:border-color .15s,background .15s}
-  .dl-row:last-child{margin-bottom:0}
-  .dl-row:hover{border-color:#465070;background:#191b22}
-  .dl-row .ic{display:flex;width:20px;flex:none}
-  .dl-row .ic svg{width:17px;height:17px;fill:#c9cedb}
-  .dl-cur{margin-left:auto;font-size:10.5px;color:#a9bcff;background:rgba(106,140,255,.14);
-          padding:2px 7px;border-radius:20px;flex:none}
-  .dl-chev{margin-left:auto;color:#717683;font-size:16px;line-height:1;flex:none}
-  .dl-row.has-cur .dl-chev{margin-left:7px}
-  .dl-sub{width:232px;background:var(--panel-3);border:1px solid var(--line-2);border-radius:14px;
-          padding:8px;box-shadow:var(--shadow)}
-  .dl-chip{display:flex;align-items:center;width:100%;padding:13px 14px;margin-bottom:7px;
-           border:1px solid #262932;border-radius:9px;background:var(--panel-2);cursor:pointer;
-           font-size:13px;color:#dfe2e9;transition:border-color .15s,background .15s}
-  .dl-chip:last-child{margin-bottom:0}
-  .dl-chip:hover{border-color:var(--accent);background:#191c26}
-  .dl-chip .dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  /* 下载版本区 */
+  .download{padding:10px 0 96px}
+  .download .sec-head{margin-bottom:26px}
+  .download .sec-head p{margin-top:10px;color:var(--muted);font-size:13px}
+  .dl-card{display:flex;align-items:center;gap:18px;max-width:620px;margin:0 auto;
+           background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+  .dl-card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+               background:rgba(106,140,255,.12);border:1px solid rgba(106,140,255,.28);flex:none}
+  .dl-card .ic svg{width:24px;height:24px;fill:#b5c5ff}
+  .dl-card .info{flex:1;min-width:0}
+  .dl-card h3{font-size:15px;font-weight:600}
+  .dl-card p{margin-top:5px;font-size:12px;color:var(--muted)}
+  .btn-primary.small{height:38px;padding:0 16px;font-size:13px;text-decoration:none}
 
   /* 产品窗口模拟 */
   .shot-wrap{position:relative;z-index:2;max-width:1000px;margin:62px auto 0;padding-bottom:96px}
@@ -137,55 +121,18 @@
   .go{font-size:10px;color:#fff;background:#5f7de4;padding:6px 10px;border-radius:6px;flex:none}
   .askbar{margin-top:15px;background:#14161b;border:1px solid #262932;border-radius:9px;
           padding:10px 13px;display:flex;align-items:center;gap:10px;font-size:10.5px;color:#6f7480}
-  .askbar .k{margin-left:auto;color:#5f6470}
   .send{width:23px;height:23px;border-radius:50%;background:var(--accent);display:grid;place-items:center;
         color:#fff;font-size:12px;flex:none}
+  .askbar .send{margin-left:auto}
 
-  /* ===== 能力卡片 ===== */
-  .section{padding:14px 0 96px}
   .sec-head{text-align:center;margin-bottom:42px}
   .sec-head h2{font-size:clamp(24px,3.4vw,33px);font-weight:600;letter-spacing:-1px;color:#f1f2f6}
-  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;
-        min-height:312px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-  .card:hover{border-color:#363a45;transform:translateY(-2px)}
-  .card h3{font-size:16px;font-weight:600;letter-spacing:-.2px}
-  .card p{margin-top:9px;font-size:12.5px;color:var(--muted);line-height:1.85;max-width:430px}
-  .mini{margin-top:auto;padding-top:24px}
-  .mini-input{height:40px;border:1px solid #292c34;background:var(--panel-3);border-radius:9px;
-              display:flex;align-items:center;gap:8px;padding:0 10px;font-size:11px;color:#777c87}
-  .mini-input .plus{width:21px;height:21px;border-radius:6px;border:1px solid #343844;
-                    display:grid;place-items:center;color:#9aa0ae;font-size:13px}
-  .mini-input .send{margin-left:auto}
-  .mini-list{display:flex;flex-direction:column;gap:7px}
-  .mini-item{display:flex;align-items:center;gap:9px;background:#17191e;border:1px solid #262932;
-             border-radius:8px;padding:8px 10px}
-  .mini-item .sq{width:15px;height:15px;border-radius:4px;flex:none}
-  .mini-item .ln{height:5px;border-radius:3px;background:#343844;width:44%}
-  .mini-item .ln.short{width:24%;background:#2b2e37}
-  .mini-item:nth-child(2) .sq{background:#7c8fd8}
-  .mini-item:nth-child(3) .sq{background:#5fa98d}
-  .mini-item:nth-child(4) .sq{background:#d8a16c}
-  .mini-chips{display:flex;flex-wrap:wrap;gap:8px}
-  .mini-chips span{border:1px solid #2b2e36;background:#15171c;border-radius:7px;
-                   padding:9px 12px;font-size:10.5px;color:#9ca1ac}
-  .mini-code{background:var(--panel-3);border:1px solid #262932;border-radius:9px;padding:12px 13px;
-             font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;
-             line-height:1.9;color:#8d93a0}
-  .mini-code b{color:#a9bcff;font-weight:500}
-  .mini-code em{color:#78bfa4;font-style:normal}
-  .mini-code i{color:#d4a373;font-style:normal}
 
   footer{border-top:1px solid #1c1e24;padding:26px 0}
   .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;
         color:#6c707a;font-size:11.5px}
   .foot a:hover{color:#b9bec9}
   .foot .mid{color:#5e626c}
-
-  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);
-         background:#1b1e25;color:#e8eaf0;border:1px solid #31353f;font-size:12.5px;
-         padding:10px 18px;border-radius:10px;opacity:0;transition:.22s;z-index:99;pointer-events:none}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   @media(max-width:900px){
     .menu{display:none}
@@ -195,13 +142,9 @@
     .shot-wrap{margin-top:46px;padding-bottom:74px}
     .side{display:none}
     .app-main{padding:16px}
-    .cards{grid-template-columns:1fr}
-    .card{min-height:270px}
-    .section{padding-top:70px;padding-bottom:70px}
-    .dl-wrap{flex-direction:column;align-items:stretch}
-    .dl-main,.dl-sub{width:100%}
-    .dl-pop{left:0;transform:translateX(0) translateY(-6px)}
-    .drop.open .dl-pop{transform:translateX(0) translateY(0)}
+    .download{padding-top:20px;padding-bottom:70px}
+    .dl-card{flex-direction:column;align-items:flex-start;gap:14px;padding:20px}
+    .btn-primary.small{width:100%;justify-content:center}
     .foot{flex-direction:column;text-align:center}
   }
 </style>
@@ -237,9 +180,7 @@
     </a>
     <nav class="menu">
       <a href="#top">首页</a>
-      <a href="#features">能力</a>
       <a href="#preview">界面</a>
-      <a href="#dev">开发者</a>
       <a href="#download">下载</a>
     </nav>
     <div class="nav-right">
@@ -253,37 +194,13 @@
     <div class="wrap hero-in">
       <div class="eyebrow"><i></i>预览版 · 面向所有内容爱好者开放</div>
       <h1><span>DataButler</span><span>现在，开箱即用</span></h1>
-      <p class="sub">无论搜剧追更、整理小说书单，还是管理离线下载，都可以从这里开始。<br>DataButler 以可自由组合的能力模块，拓展你的本地内容库。</p>
+      <p class="sub">短剧、小说、漫画的搜索、榜单、详情与离线下载，全部集中在一个本地桌面工作区。<br>无需登录，下载任务保存在本机，开箱即用。</p>
 
-      <div class="cta" id="download">
-        <div class="drop" id="drop">
-          <button class="btn-primary" onclick="toggleDrop(event)">
-            下载 DataButler
-            <svg viewBox="0 0 24 24"><path d="M12 3v11.2l4.3-4.3 1.4 1.4L12 18l-5.7-5.7 1.4-1.4 4.3 4.3V3zM5 20h14v2H5z"/></svg>
-          </button>
-          <div class="dl-pop">
-            <div class="dl-wrap">
-              <div class="dl-main">
-                <div class="dl-cap">桌面端</div>
-                <button class="dl-row has-cur" data-os="mac" onclick="pick('mac')">
-                  <span class="ic"><svg viewBox="0 0 24 24"><path d="M16.36 12.72c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.71-3.19-1.74-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.61 2.26 2.76 2.22 1.11-.05 1.53-.72 2.87-.72 1.34 0 1.72.72 2.9.7 1.2-.02 1.96-1.09 2.69-2.16.85-1.24 1.2-2.44 1.22-2.5-.03-.01-2.34-.9-2.37-3.51zM14.18 6.4c.6-.73.99-1.73.88-2.72-.85.03-1.88.57-2.49 1.28-.55.63-1.03 1.65-.9 2.62.95.07 1.92-.48 2.51-1.18z"/></svg></span>
-                  <span class="dl-name">Mac</span>
-                  <span class="dl-cur">当前设备</span>
-                  <span class="dl-chev">›</span>
-                </button>
-                <button class="dl-row" data-os="win" onclick="pick('win')">
-                  <span class="ic"><svg viewBox="0 0 24 24"><path d="M0 3.45 9.75 2.1v9.45H0zm10.95-1.35L24 0v11.4H10.95zM0 12.6h9.75v9.45L0 20.7zm10.95 0H24V24l-13.05-1.8z"/></svg></span>
-                  <span class="dl-name">Windows x64（兼容 ARM64）</span>
-                  <span class="dl-cur" data-win-cur hidden>当前设备</span>
-                </button>
-              </div>
-              <div class="dl-sub">
-                <button class="dl-chip" onclick="pick('intel')">Mac Intel 芯片</button>
-                <button class="dl-chip" onclick="pick('apple')">Mac Apple 芯片<span class="dot"></span></button>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="cta">
+        <a class="btn-primary" href="#download">
+          下载 DataButler
+          <svg viewBox="0 0 24 24"><path d="M12 3v11.2l4.3-4.3 1.4 1.4L12 18l-5.7-5.7 1.4-1.4 4.3 4.3V3zM5 20h14v2H5z"/></svg>
+        </a>
       </div>
 
       <div class="shot-wrap" id="preview">
@@ -298,7 +215,7 @@
               <a><span></span>漫画</a>
               <div class="grp">管理</div>
               <a><span></span>下载任务</a>
-              <a><span></span>插件与模块</a>
+              <a><span></span>设置</a>
             </aside>
             <div class="app-main">
               <div class="crumb">首页 / 全部 / 推荐榜</div>
@@ -308,7 +225,7 @@
                 <div class="row"><div class="cov"></div><div class="info"><div class="t">十八岁太奶奶</div><div class="d">亲情 · 喜剧 · 全 210 集 · 821万推荐</div><div class="tags"><i>热播榜</i><i>亲情</i></div></div><span class="go">播放</span></div>
                 <div class="row"><div class="cov"></div><div class="info"><div class="t">得了一种只能说真话的病</div><div class="d">悬疑 · 高分 · 全 78 集 · 640万推荐</div><div class="tags"><i>必看榜</i><i>悬疑</i></div></div><span class="go">播放</span></div>
               </div>
-              <div class="askbar">描述你想找的剧名、作者，@ 内容或指令<span class="k">本地工作区</span><span class="send">↑</span></div>
+              <div class="askbar">搜索短剧、小说、漫画<span class="send">↑</span></div>
             </div>
           </div>
         </div>
@@ -316,47 +233,18 @@
     </div>
   </section>
 
-  <section class="wrap section" id="features">
-    <div class="sec-head"><h2>能力不断拓展，内容由你掌握</h2></div>
-    <div class="cards">
-      <div class="card">
-        <h3>一切皆模块</h3>
-        <p>安装现成模块，或按自己的规则组合抓取、整理与导出流程，扩展工具、技能和界面。</p>
-        <div class="mini">
-          <div class="mini-input"><span class="plus">+</span>搜索或创建一个模块<span class="send">↑</span></div>
-        </div>
+  <section class="wrap download" id="download">
+    <div class="sec-head">
+      <h2>下载 DataButler</h2>
+      <p>选择与你设备匹配的版本，下载后双击安装即可使用。</p>
+    </div>
+    <div class="dl-card">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M16.36 12.72c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.71-3.19-1.74-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.61 2.26 2.76 2.22 1.11-.05 1.53-.72 2.87-.72 1.34 0 1.72.72 2.9.7 1.2-.02 1.96-1.09 2.69-2.16.85-1.24 1.2-2.44 1.22-2.5-.03-.01-2.34-.9-2.37-3.51zM14.18 6.4c.6-.73.99-1.73.88-2.72-.85.03-1.88.57-2.49 1.28-.55.63-1.03 1.65-.9 2.62.95.07 1.92-.48 2.51-1.18z"/></svg></span>
+      <div class="info">
+        <h3>macOS · Apple 芯片</h3>
+        <p>适用于 M 系列芯片 · DMG 安装包 · v2.0.0</p>
       </div>
-      <div class="card">
-        <h3>完成各类任务</h3>
-        <p>搜剧、追更、整本下载与分集管理，直接预览任务成果，并通过对话持续完善。</p>
-        <div class="mini">
-          <div class="mini-list">
-            <div class="mini-item"><span class="sq" style="background:#8fb2ff"></span><span class="ln"></span><span class="ln short"></span></div>
-            <div class="mini-item"><span class="sq"></span><span class="ln" style="width:36%"></span></div>
-            <div class="mini-item"><span class="sq"></span><span class="ln" style="width:52%"></span><span class="ln short"></span></div>
-          </div>
-        </div>
-      </div>
-      <div class="card">
-        <h3>适应你的工作方式</h3>
-        <p>随时发起任务，让重复工作按计划执行。掌握关键进展，按需展开每一步的细节。</p>
-        <div class="mini">
-          <div class="mini-chips">
-            <span>每晚 23:00 自动追更</span><span>更新完结提醒</span><span>批量下载</span><span>按题材归档</span>
-          </div>
-        </div>
-      </div>
-      <div class="card">
-        <h3>开发者工具</h3>
-        <p>查看请求轨迹与详细运行信息，排查解析、下载与任务执行中的各类问题。</p>
-        <div class="mini">
-          <div class="mini-code">
-            <div><i>GET</i> /api/rank?cat=all&amp;tab=recommend</div>
-            <div><em>200 OK</em> · <b>10 items</b> · 38ms</div>
-            <div>cache <b>HIT</b> · session <b>ok</b></div>
-          </div>
-        </div>
-      </div>
+      <a class="btn-primary small" href="javascript:startDownload()">下载 DMG</a>
     </div>
   </section>
 </main>
@@ -364,98 +252,17 @@
 <footer>
   <div class="wrap foot">
     <span>DataButler · Local Content Workbench</span>
-    <span class="mid">本地运行 · 开源可组合 · 隐私优先</span>
+    <span class="mid">本地运行 · 无需登录 · 隐私优先</span>
     <span><a href="#top">回到顶部</a></span>
   </div>
 </footer>
 
-<div class="toast" id="toast"></div>
-
 <script>
-/* ===== 下载配置 ===== */
-var GITHUB = {
-  owner : "kryszna",
-  repo  : "data-butler",
-  tag   : "v2.0.0",
-  file  : "data-butler-2.0.0-arm64.dmg"
-};
-var DOWNLOAD_READY = true;
-
-function releaseUrl(){
-  return "https://github.com/" + GITHUB.owner + "/" + GITHUB.repo +
-         "/releases/tag/" + encodeURIComponent(GITHUB.tag);
+/* 安装包地址：仅展示当前实际提供的版本 */
+function startDownload(){
+  window.location.href = "https://github.com/kryszna/data-butler" +
+    "/releases/download/v2.0.0/data-butler-2.0.0-arm64.dmg";
 }
-function directUrl(){
-  return "https://github.com/" + GITHUB.owner + "/" + GITHUB.repo +
-         "/releases/download/" + GITHUB.tag + "/" + encodeURIComponent(GITHUB.file);
-}
-function toggleDrop(e){
-  e.stopPropagation();
-  document.getElementById('drop').classList.toggle('open');
-}
-document.addEventListener('click', function(){
-  var d = document.getElementById('drop');
-  if (d) d.classList.remove('open');
-});
-function toast(msg){
-  var t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(t._timer);
-  t._timer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
-}
-function copyCmd(btn){
-  var text = btn.parentNode.querySelector('code').textContent.trim();
-  var done = function(){ toast('已复制命令'); };
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
-  } else {
-    fallbackCopy(text, done);
-  }
-}
-function fallbackCopy(text, done){
-  var ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); done(); } catch(e){ toast('复制失败，请手动选择'); }
-  document.body.removeChild(ta);
-}
-function pick(kind){
-  var d = document.getElementById('drop');
-  if (d) d.classList.remove('open');
-  if (kind === 'apple'){
-    if (!DOWNLOAD_READY){ toast('安装包即将上线，敬请期待'); return; }
-    window.location.href = directUrl();
-    return;
-  }
-  if (kind === 'mac'){ toast('请选择芯片类型：Mac Apple 芯片 或 Mac Intel 芯片'); return; }
-  if (kind === 'intel'){ toast('Mac Intel 版正在打包，可先下载 Apple 芯片版'); return; }
-  if (kind === 'win'){ toast('Windows 版正在开发中，敬请期待'); return; }
-}
-/* 当前设备标记 */
-(function markCurrent(){
-  var isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
-  document.querySelectorAll('.dl-main').forEach(function(panel){
-    var mac = panel.querySelector('[data-os="mac"]');
-    var win = panel.querySelector('[data-os="win"]');
-    if (!mac || !win) return;
-    var macCur = mac.querySelector('.dl-cur');
-    var macChev = mac.querySelector('.dl-chev');
-    var winCur = win.querySelector('[data-win-cur]');
-    if (isMac){
-      if (macCur) macCur.hidden = false;
-      if (macChev) macChev.hidden = false;
-      if (winCur) winCur.hidden = true;
-    } else {
-      if (macCur) macCur.hidden = true;
-      if (macChev) macChev.hidden = true;
-      if (winCur) winCur.hidden = false;
-    }
-  });
-})();
 </script>
 </body>
 </html>
