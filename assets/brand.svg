@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DataButler">
+  <defs>
+    <linearGradient id="databutler-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9db9ff"/>
+      <stop offset="0.48" stop-color="#5f78f0"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#databutler-gradient)"/>
+  <path fill="#ffffff" d="M17 14h10v36H17z"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="M27 14h9.2C45.9 14 52 21.7 52 32s-6.1 18-15.8 18H27V14zm9 8.6v14.8h1.1c4.8 0 7.7-3 7.7-7.4s-2.9-7.4-7.7-7.4H36z"/>
+  <g fill="#5f78f0">
+    <rect x="20.4" y="20.5" width="3.2" height="6.5" rx="1.6"/>
+    <rect x="20.4" y="28.8" width="3.2" height="6.5" rx="1.6"/>
+    <rect x="20.4" y="37.1" width="3.2" height="6.5" rx="1.6"/>
+  </g>
+</svg>
