@@ -68,8 +68,6 @@
   .btn-primary:hover{transform:translateY(-1px);box-shadow:0 15px 32px rgba(0,0,0,.35)}
   .btn-primary:active{transform:translateY(0)}
   .btn-primary svg{width:15px;height:15px;fill:#15171c}
-  .cta-link{font-size:12.5px;color:#9ba1ae;transition:color .15s}
-  .cta-link:hover{color:#fff}
 
   /* 下载浮层 */
   .drop{position:relative;display:inline-block}
@@ -144,7 +142,7 @@
         color:#fff;font-size:12px;flex:none}
 
   /* ===== 能力卡片 ===== */
-  .section{padding:14px 0 10px}
+  .section{padding:14px 0 96px}
   .sec-head{text-align:center;margin-bottom:42px}
   .sec-head h2{font-size:clamp(24px,3.4vw,33px);font-weight:600;letter-spacing:-1px;color:#f1f2f6}
   .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
@@ -178,34 +176,6 @@
   .mini-code em{color:#78bfa4;font-style:normal}
   .mini-code i{color:#d4a373;font-style:normal}
 
-  /* ===== 开发者体验 ===== */
-  .dev{padding:96px 0 20px}
-  .dev h2{font-size:26px;font-weight:600;letter-spacing:-.7px;margin-bottom:32px}
-  .dev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .dev-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
-  .dev-card h3{font-size:14.5px;font-weight:600}
-  .dev-card p{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.8}
-  .cmd{margin-top:19px;display:flex;align-items:center;gap:8px;background:var(--panel-3);
-       border:1px solid #262932;border-radius:9px;padding:11px 12px;
-       font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#c5cad4}
-  .cmd .prompt{color:var(--accent)}
-  .cmd code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .copy{margin-left:auto;flex:none;background:none;border:none;color:#777c87;font-size:10.5px;
-        cursor:pointer;font-family:inherit;padding:2px 4px}
-  .copy:hover{color:#fff}
-
-  /* ===== 生态 CTA ===== */
-  .band{margin-top:70px;text-align:center;padding:104px 0 118px;
-        background:radial-gradient(62% 70% at 50% 62%,rgba(30,60,140,.30),transparent 72%)}
-  .band h2{font-size:clamp(23px,3vw,31px);font-weight:600;letter-spacing:-.8px}
-  .band p{max-width:540px;margin:14px auto 0;color:var(--muted);font-size:12.5px;line-height:1.9}
-  .band-btns{margin-top:26px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-  .btn-ghost{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;
-             border-radius:999px;border:1px solid #2c3039;background:#15171c;color:#d5d8e0;
-             font-size:12.5px;cursor:pointer;transition:border-color .15s,background .15s}
-  .btn-ghost:hover{border-color:#46506a;background:#1a1d24}
-  .btn-ghost svg{width:13px;height:13px;fill:currentColor}
-
   footer{border-top:1px solid #1c1e24;padding:26px 0}
   .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;
         color:#6c707a;font-size:11.5px}
@@ -225,10 +195,9 @@
     .shot-wrap{margin-top:46px;padding-bottom:74px}
     .side{display:none}
     .app-main{padding:16px}
-    .cards,.dev-grid{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
     .card{min-height:270px}
-    .section,.dev{padding-top:70px}
-    .band{padding:78px 0 90px}
+    .section{padding-top:70px;padding-bottom:70px}
     .dl-wrap{flex-direction:column;align-items:stretch}
     .dl-main,.dl-sub{width:100%}
     .dl-pop{left:0;transform:translateX(0) translateY(-6px)}
@@ -274,8 +243,7 @@
       <a href="#download">下载</a>
     </nav>
     <div class="nav-right">
-      <a href="#download">立即开始</a>
-      <a class="pill-ghost" href="https://github.com/kryszna/data-butler" target="_blank" rel="noopener">GitHub</a>
+      <a href="#download">下载客户端</a>
     </div>
   </div>
 </header>
@@ -287,7 +255,7 @@
       <h1><span>DataButler</span><span>现在，开箱即用</span></h1>
       <p class="sub">无论搜剧追更、整理小说书单，还是管理离线下载，都可以从这里开始。<br>DataButler 以可自由组合的能力模块，拓展你的本地内容库。</p>
 
-      <div class="cta">
+      <div class="cta" id="download">
         <div class="drop" id="drop">
           <button class="btn-primary" onclick="toggleDrop(event)">
             下载 DataButler
@@ -316,7 +284,6 @@
             </div>
           </div>
         </div>
-        <a class="cta-link" href="https://github.com/kryszna/data-butler/releases" target="_blank" rel="noopener">查看更新说明 →</a>
       </div>
 
       <div class="shot-wrap" id="preview">
@@ -392,45 +359,13 @@
       </div>
     </div>
   </section>
-
-  <section class="wrap dev" id="dev">
-    <h2>开发者体验</h2>
-    <div class="dev-grid">
-      <div class="dev-card">
-        <h3>本地启动</h3>
-        <p>安装 Python 3 后，一条命令启动本地 Web 界面。</p>
-        <div class="cmd"><span class="prompt">$</span><code>python3 server.py</code><button class="copy" onclick="copyCmd(this)">复制</button></div>
-      </div>
-      <div class="dev-card">
-        <h3>源码安装</h3>
-        <p>获取完整项目源码，并按照仓库说明完成安装与配置。</p>
-        <div class="cmd"><span class="prompt">$</span><code>git clone https://github.com/kryszna/data-butler.git</code><button class="copy" onclick="copyCmd(this)">复制</button></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="download">
-    <div class="wrap">
-      <h2>加入 DataButler 生态</h2>
-      <p>DataButler 的核心能力与基础接口将持续迭代。我们期待和所有用户一起，在本地运行、开放可组合的基础之上，共同探索内容整理的边界。</p>
-      <div class="band-btns">
-        <a class="btn-primary" href="https://github.com/kryszna/data-butler/releases" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
-          查看 GitHub
-        </a>
-        <a class="btn-ghost" href="https://github.com/kryszna/data-butler" target="_blank" rel="noopener">开发者文档</a>
-        <button class="btn-ghost" onclick="toast('模块市场即将上线')">模块市场</button>
-        <a class="btn-ghost" href="https://github.com/kryszna/data-butler/releases" target="_blank" rel="noopener">更新日志</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
   <div class="wrap foot">
     <span>DataButler · Local Content Workbench</span>
     <span class="mid">本地运行 · 开源可组合 · 隐私优先</span>
-    <span><a href="https://github.com/kryszna/data-butler" target="_blank" rel="noopener">GitHub</a> · <a href="#top">回到顶部</a></span>
+    <span><a href="#top">回到顶部</a></span>
   </div>
 </footer>
 
